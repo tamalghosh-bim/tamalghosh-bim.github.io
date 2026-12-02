@@ -11,7 +11,7 @@ work/*.html                 Four case studies (Hudayriat, King Salman Park, KSAB
 css/style.css               All styles. Colours and fonts are set at the top, in :root
 js/main.js                  All animation and interaction (no libraries)
 assets/tamal-ghosh.jpg      Portrait (cropped to remove the AI-edit mark in the corner)
-assets/Tamal-Ghosh-CV.pdf   Downloadable CV (made from _source/cv.html)
+assets/Tamal_Ghosh_CV_BIM_Engineer.pdf   Downloadable CV (made from _source/cv.html)
 assets/og-image.png         Link-preview picture for LinkedIn and WhatsApp (made from _source/og.html)
 assets/favicon.svg          Browser-tab icon
 _source/                    Sources for the CV and the preview image. Don't upload this folder
@@ -34,7 +34,7 @@ _source/                    Sources for the CV and the preview image. Don't uplo
 
 ## Remaking the CV and the preview image
 
-- **CV:** open `_source/cv.html` in Edge or Chrome, press Ctrl + P, set **Save as PDF**, paper **A4**, margins **None**, tick **Background graphics**, and save over `assets/Tamal-Ghosh-CV.pdf`.
+- **CV:** open `_source/cv.html` in Edge or Chrome, press Ctrl + P, set **Save as PDF**, paper **A4**, margins **None**, tick **Background graphics**, and save over `assets/Tamal_Ghosh_CV_BIM_Engineer.pdf`.
 - **Preview image:** open `_source/og.html` and take a 1200 × 630 screenshot (DevTools → device toolbar → 1200 × 630 → "Capture screenshot"). Save it over `assets/og-image.png`.
 
 ## Publishing
