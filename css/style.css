@@ -458,7 +458,10 @@ html:not(.js) .sec-rule::after { transform: scaleX(1); }
 .map { position: relative; background: #fff; border: 1px solid var(--line-2); padding: 18px; }
 .map__head { display: flex; justify-content: space-between; font: 500 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 10px; }
 .map svg { width: 100%; height: auto; display: block; }
-.map .grat { stroke: var(--ink); stroke-width: 1; opacity: .1; }
+.map .ocean { fill: #EDF2F8; stroke: var(--line-2); stroke-width: 1; }
+.map .land { fill: #FCFBF7; stroke: rgba(15, 27, 45, .24); stroke-width: 1; stroke-linejoin: round; filter: drop-shadow(0 1px 2px rgba(15, 27, 45, .06)); }
+.map .grat { stroke: var(--ink); stroke-width: 1; opacity: .09; }
+.map .sea-label { font: italic 500 9.5px var(--mono); fill: rgba(15, 27, 45, .36); letter-spacing: 2px; }
 .map .grat-label { font: 500 9.5px var(--mono); fill: var(--ink-3); }
 .map .arc { fill: none; stroke: var(--accent); stroke-width: 1.5; }
 .map .arc-flow { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-dasharray: 2 14; stroke-linecap: round; animation: flow 1.4s linear infinite; opacity: 0; transition: opacity .6s 2s; }
@@ -467,8 +470,8 @@ html:not(.js) .sec-rule::after { transform: scaleX(1); }
 @keyframes pin { 0% { transform: scale(.4); opacity: 1; } 100% { transform: scale(2.4); opacity: 0; } }
 .map .pin { fill: var(--accent); }
 .map .pin--base { fill: var(--ink); }
-.map .city { font: 600 12px var(--sans); fill: var(--ink); }
-.map .city-sub { font: 500 9.5px var(--mono); fill: var(--ink-3); letter-spacing: .04em; }
+.map .city { font: 600 12px var(--sans); fill: var(--ink); paint-order: stroke; stroke: rgba(252, 251, 247, .92); stroke-width: 4px; stroke-linejoin: round; }
+.map .city-sub { font: 500 9.5px var(--mono); fill: var(--ink-3); letter-spacing: .04em; paint-order: stroke; stroke: rgba(252, 251, 247, .92); stroke-width: 3.5px; stroke-linejoin: round; }
 .map__legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 10px; font-size: 13px; color: var(--ink-3); }
 .map__legend span { display: inline-flex; align-items: center; gap: 7px; }
 .map__legend i { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
