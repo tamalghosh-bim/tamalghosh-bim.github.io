@@ -21,8 +21,8 @@ _source/                    Sources for the CV and the preview image. Don't uplo
 
 | What | Where |
 |---|---|
-| Email `tamal.ghosh@example.com` | `index.html` (contact links, form, mobile bar), each `work/*.html`, `_source/cv.html` |
-| Phone / WhatsApp `+971 50 000 0000` (`wa.me/971500000000`) | `index.html` (contact, mobile bar), `_source/cv.html` |
+| Email `tamalghosh547@gmail.com` | `index.html` (contact links, form, mobile bar), each `work/*.html`, `_source/cv.html` |
+| Phone / WhatsApp `+971 542949145` / `+91 6296824463` (`wa.me/971542949145`, `wa.me/916296824463`) | `index.html` (contact, mobile bar), `_source/cv.html` |
 | Domain `tamalghosh.com` | Canonical, og:url, og:image and JSON-LD in every page; `_source/og.html`; `_source/cv.html` |
 | The three testimonial quotes | `index.html`, "What people say" section. **These are invented. Replace them with real quotes or remove the section.** |
 | AI time savings (3 h → 5 min, 1 day → 40 min, 2 h → 15 min) and the editor outputs (248 crossings, 1,340 pipes) | `index.html`, "BIM × AI" section and `js/main.js` (the `TABS` list) |

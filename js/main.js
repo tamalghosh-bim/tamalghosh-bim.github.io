@@ -362,20 +362,91 @@
     } else play(0);
   }
 
-  /* ---------- contact form → email app ---------- */
+  /* ---------- contact form → WhatsApp & email ---------- */
   var form = $('#form');
   if (form) {
+    var formStatus = $('#form-status');
+    var setStatus = function (msg, kind) {
+      if (!formStatus) return;
+      formStatus.textContent = msg || '';
+      formStatus.className = 'form__status' + (kind ? ' is-' + kind : '');
+    };
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var f = form.elements;
-      if (!f.name.value.trim() || !f.message.value.trim()) {
-        (f.name.value.trim() ? f.message : f.name).focus();
+      var name = f.name.value.trim();
+      var company = f.company.value.trim();
+      var topic = f.topic.value;
+      var message = f.message.value.trim();
+
+      if (!name || !message) {
+        setStatus('Please enter your name and a message first.', 'error');
+        (name ? f.message : f.name).focus();
         return;
       }
-      var to = (document.querySelector('a[href^="mailto:"]') || {}).getAttribute ? document.querySelector('a[href^="mailto:"]').getAttribute('href').slice(7) : '';
-      var subject = 'Portfolio enquiry: ' + f.topic.value + (f.company.value.trim() ? ' (' + f.company.value.trim() + ')' : '');
-      var body = f.message.value.trim() + '\n\n— ' + f.name.value.trim() + (f.company.value.trim() ? ', ' + f.company.value.trim() : '');
-      window.location.href = 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+
+      var channel = (e.submitter && e.submitter.value) || 'whatsapp';
+      var sender = name + (company ? ' (' + company + ')' : '');
+
+      if (channel === 'email') {
+        var mailLink = document.querySelector('a[href^="mailto:"]');
+        var to = mailLink ? mailLink.getAttribute('href').slice(7) : 'tamalghosh547@gmail.com';
+        var subject = 'Portfolio enquiry: ' + topic + (company ? ' (' + company + ')' : '');
+        var body = message + '\n\n— ' + sender;
+        setStatus('Opening your email app…', 'ok');
+        window.location.href = 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        return;
+      }
+
+      var waLink = document.querySelector('a[href^="https://wa.me/"]');
+      var waBase = waLink ? waLink.getAttribute('href').split('?')[0] : 'https://wa.me/971542949145';
+      var waText = 'Hi Tamal,\n\nRegarding: ' + topic + '\nFrom: ' + sender + '\n\n' + message;
+      setStatus('Opening WhatsApp with your message…', 'ok');
+      window.open(waBase + '?text=' + encodeURIComponent(waText), '_blank', 'noopener');
+    });
+  }
+
+  /* ---------- case-study gallery lightbox ---------- */
+  var lb = $('#lightbox');
+  var lbTriggers = $$('[data-lightbox]');
+  if (lb && lbTriggers.length) {
+    var lbImg = $('.lightbox__img', lb);
+    var lbCap = $('.lightbox__cap', lb);
+    var lbIndex = 0;
+
+    var showSlide = function (idx) {
+      lbIndex = (idx + lbTriggers.length) % lbTriggers.length;
+      var btn = lbTriggers[lbIndex];
+      var img = $('img', btn);
+      lbImg.src = img.getAttribute('src');
+      lbImg.alt = img.getAttribute('alt') || '';
+      lbCap.textContent = btn.getAttribute('data-caption') || lbImg.alt;
+    };
+
+    var openLb = function (idx) {
+      showSlide(idx);
+      lb.hidden = false;
+      document.body.style.overflow = 'hidden';
+    };
+
+    var closeLb = function () {
+      lb.hidden = true;
+      document.body.style.overflow = '';
+    };
+
+    lbTriggers.forEach(function (btn, idx) {
+      btn.addEventListener('click', function () { openLb(idx); });
+    });
+    $('.lightbox__close', lb).addEventListener('click', closeLb);
+    $('.lightbox__nav--prev', lb).addEventListener('click', function () { showSlide(lbIndex - 1); });
+    $('.lightbox__nav--next', lb).addEventListener('click', function () { showSlide(lbIndex + 1); });
+    lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+    document.addEventListener('keydown', function (e) {
+      if (lb.hidden) return;
+      if (e.key === 'Escape') closeLb();
+      else if (e.key === 'ArrowLeft') showSlide(lbIndex - 1);
+      else if (e.key === 'ArrowRight') showSlide(lbIndex + 1);
     });
   }
 
